@@ -8,6 +8,8 @@
 `hgis-[nombreProyecto]-[responsabilidad]-[tecnologia]`
 
 ## Proyecto Front
+--- 
+### Creacion de proyecto
 
 ###  Comando
 
