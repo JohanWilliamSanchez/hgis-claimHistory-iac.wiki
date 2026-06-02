@@ -3,7 +3,7 @@
 
 ## Nomenclatura
 
-Nombre de repositorios
+### Nombre de repositorios
 
 `hgis-[nombreProyecto]-[responsabilidad]-[tecnologia]`
 
