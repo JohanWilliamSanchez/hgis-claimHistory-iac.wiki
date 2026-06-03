@@ -90,4 +90,6 @@ SAM CLI, version 1.161.1
 
 Estas instalaciones **viven dentro del contenedor**. Si eliminas el contenedor y lo vuelves a crear, debes repetir los pasos 1, 2 y 3. Para evitarlo en el futuro, lo ideal es crear un `Dockerfile` personalizado con todo preinstalado.
 
-¿Quieres que te genere ese `Dockerfile`?
+# Instalara pipele aws steps
+
+<img width="1037" height="1312" alt="image" src="https://github.com/user-attachments/assets/a8bc41c0-10f9-48ea-b352-6b1856c4b080" />
