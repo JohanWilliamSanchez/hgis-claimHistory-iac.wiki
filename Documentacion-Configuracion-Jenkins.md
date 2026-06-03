@@ -17,3 +17,11 @@ Al iniico se solicita esta clave
 [empresa]-[nompreProyecto]
 
 <img width="1550" height="1044" alt="image" src="https://github.com/user-attachments/assets/4399c355-681e-4ec8-bbf2-613caede5374" />
+
+#Configurar un token acces
+
+<img width="1879" height="916" alt="image" src="https://github.com/user-attachments/assets/f5654047-fe88-4b1e-95c3-1effdc8f2ceb" />
+
+<img width="1257" height="526" alt="image" src="https://github.com/user-attachments/assets/b5106422-8a0e-4290-a32d-2337675d0471" />
+
+<img width="1053" height="482" alt="image" src="https://github.com/user-attachments/assets/ea36e3a0-c1a7-4db0-a5fe-2807a37b9937" />
