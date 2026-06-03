@@ -1,12 +1,10 @@
-# Configuracion de insumo base (react y labmdas)
+# Definición Nomenclatura
 
-
-## Nomenclatura
-
-### Nombre de repositorios
+## Nombre de repositorios
 
 `hgis-[nombreProyecto]-[responsabilidad]-[tecnologia]`
 
+# Proyectos utilizados
 ## Proyecto Front
 --- 
 ### Creacion de proyecto
