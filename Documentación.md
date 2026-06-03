@@ -9,6 +9,14 @@
 ### Politicas
 
 `hgis-[Componente/Proyecto]-[Acción/Rol]-[Permiso]`
+### Etiquetas
+#### Proyecto
+key: Project
+value: hgi-claimHistory
+#### Ambiente
+key: environment
+value: [manul,dev, staging, prod]
+
 
 # Proyectos utilizados
 ## Proyecto Front
