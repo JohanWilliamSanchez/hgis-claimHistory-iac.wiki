@@ -40,4 +40,20 @@ Luego instala Docker CLI dentro del contenedor:
 docker exec -u root jenkins bash -c "apt-get update && apt-get install -y docker.io"
 ```
 
-¿Estás usando Git Bash, PowerShell o CMD?
+# Error de permisos
+
+El usuario `jenkins` no tiene permisos para usar Docker. Solución rápida:
+
+```bash
+# Agregar jenkins al grupo docker
+docker exec -u root jenkins bash -c "usermod -aG docker jenkins"
+
+# Reiniciar el contenedor para aplicar el cambio
+docker restart jenkins
+```
+
+Luego haz un nuevo push y prueba el pipeline. Si sigue fallando, verifica que el socket tenga los permisos correctos:
+
+```bash
+docker exec -u root jenkins bash -c "chmod 666 /var/run/docker.sock"
+```
