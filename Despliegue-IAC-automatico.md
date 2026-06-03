@@ -93,3 +93,24 @@ Estas instalaciones **viven dentro del contenedor**. Si eliminas el contenedor y
 # Instalara pipele aws steps
 
 <img width="1037" height="1312" alt="image" src="https://github.com/user-attachments/assets/a8bc41c0-10f9-48ea-b352-6b1856c4b080" />
+
+
+`--no-config-file` no existe en esta versión de SAM. Usa `--config-file` apuntando a un archivo vacío o simplemente la **Opción A** — borra la línea del profile en `samconfig.toml`:
+
+```toml
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "manual"
+resolve_s3 = true
+s3_prefix = "manual"
+confirm_changeset = true        
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "Environment=\"manual\""
+image_repositories = []
+
+[default.global.parameters]
+region = "us-east-1"
+```
+
+Borra la línea 7: `profile = "claimHistory"`, haz commit y push. Es la solución más limpia y directa.
