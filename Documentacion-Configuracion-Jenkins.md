@@ -46,4 +46,126 @@ instlar multibranch scan wbhook tigger
 <img width="1018" height="1860" alt="image" src="https://github.com/user-attachments/assets/cea2a900-4756-4402-a6c5-1065c1c01b7f" />
 
 
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Resumen — Jenkins Multibranch Pipeline con Webhook</h1>
+<h2>1. Librería Compartida (<code>vars/pipelineLambdaNode.groovy</code>)</h2>
+<pre><code class="language-groovy">def call(Map config = [:]) {
+    pipeline {
+        agent any
+        environment {
+            APP_NAME   = "${config.appName ?: 'AppSinNombre'}"
+            DEPLOY_ENV = "${env.BRANCH_NAME == 'main' ? 'production' 
+                          : env.BRANCH_NAME == 'staging' ? 'staging' 
+                          : 'dev'}"
+        }
+        stages {
+            stage('Checkout') {
+                steps {
+                    echo "📥 ${env.APP_NAME} | Ambiente: ${env.DEPLOY_ENV}"
+                    checkout scm
+                }
+            }
+            stage('Build') {
+                when { expression { return config.runBuild != false } }
+                steps { echo "🏗️ Compilando..." }
+            }
+            stage('Test') {
+                when { expression { return config.runTest != false } }
+                steps { echo "🧪 Ejecutando pruebas..." }
+            }
+            stage('Security Scan') {
+                when { expression { return config.runSecurity != false } }
+                steps { echo "🛡️ Escaneando vulnerabilidades..." }
+            }
+            stage('Aprobación Manual') {
+                when {
+                    allOf {
+                        expression { return config.requireApproval == true }
+                        anyOf {
+                            branch 'main'
+                            branch 'staging'
+                        }
+                    }
+                }
+                steps {
+                    script {
+                        timeout(time: 2, unit: 'HOURS') {
+                            input message: "🚀 ¿Autorizar despliegue de ${env.APP_NAME} en ${env.DEPLOY_ENV}?",
+                                  ok: "¡Sí, desplegar!",
+                                  submitter: "admin"
+                        }
+                    }
+                }
+            }
+            stage('Deploy') {
+                when {
+                    allOf {
+                        expression { return config.runDeploy != false }
+                        expression { return !env.CHANGE_ID }  // no despliega en PRs
+                    }
+                }
+                steps { echo "🚀 Desplegando en ${env.DEPLOY_ENV}..." }
+            }
+        }
+    }
+}
+</code></pre>
+<hr>
+<h2>2. Jenkinsfile del proyecto</h2>
+<pre><code class="language-groovy">@Library('hgis-lambdaNode') _
 
+pipelineLambdaNode(
+    appName: 'hgis-apiClaims-backend-lambdaNode',
+    requireApproval: true
+)
+</code></pre>
+<hr>
+<h2>3. Configuración Multibranch Pipeline en Jenkins</h2>
+<p><strong>Branch Sources → Behaviours → agregar:</strong></p>
+<pre><code>Filter by name (with regular expression)
+Include: ^(main|staging|dev|PR-.*)$
+</code></pre>
+<p><strong>Scan Repository Triggers:</strong></p>
+<pre><code>☑️ Scan by webhook
+   Trigger token: hgis-apiClaims
+</code></pre>
+<hr>
+<h2>4. Exponer Jenkins con VS Code DevTunnels</h2>
+<pre><code>VS Code → PORTS → Puerto 8080
+→ Click derecho → Port Visibility → Public
+→ URL generada: https://XXXX-8080.use2.devtunnels.ms
+</code></pre>
+<hr>
+<h2>5. Webhook en GitHub</h2>
+<pre><code>Repo → Settings → Webhooks → Add webhook
+
+Payload URL:  https://XXXX-8080.use2.devtunnels.ms/multibranch-webhook-trigger/invoke?token=hgis-apiClaims
+Content type: application/json
+Secret:       (vacío)
+SSL:          Disable (solo para desarrollo local)
+Events:       ☑️ Pushes
+              ☑️ Pull requests
+</code></pre>
+<hr>
+<h2>6. Comportamiento final</h2>
+
+Rama | PR | Aprobación | Deploy
+-- | -- | -- | --
+main | No | ✅ Sí | ✅ Sí
+staging | No | ✅ Sí | ✅ Sí
+dev | No | ❌ No | ✅ Sí
+PR-* | Sí | ❌ No | ❌ No
+feature/xyz | - | — | —
+
+
+<hr>
+<h2>⚠️ Consideraciones para producción</h2>
+<ul>
+<li>Cambiar <strong>Port Visibility a Private</strong> y usar un servidor real con IP pública</li>
+<li>Activar <strong>SSL verification</strong> en el webhook de GitHub</li>
+<li>Agregar un <strong>Secret</strong> en el webhook para validar que el payload viene de GitHub</li>
+<li>Cambiar <code>submitter: "admin"</code> por los usuarios o grupos reales que aprueban despliegues</li>
+</ul></body></html><!--EndFragment-->
+</body>
+</html>
