@@ -33,3 +33,7 @@ Al iniico se solicita esta clave
 
 <img width="1029" height="843" alt="image" src="https://github.com/user-attachments/assets/da8f676e-e878-43cc-a72b-92dd3d102b0b" />
 
+# Configuracion liberia compartida
+## Crear repositorio 
+<img width="1869" height="1022" alt="image" src="https://github.com/user-attachments/assets/3a879c7c-30e9-4e76-a2a5-053af44f2639" />
+
