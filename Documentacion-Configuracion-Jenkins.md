@@ -28,3 +28,6 @@ Al iniico se solicita esta clave
 <img width="1053" height="482" alt="image" src="https://github.com/user-attachments/assets/ea36e3a0-c1a7-4db0-a5fe-2807a37b9937" />
 
 <img width="1020" height="1123" alt="image" src="https://github.com/user-attachments/assets/ff573a6e-312f-46e2-88f7-8e4a23dda243" />
+
+<img width="1053" height="918" alt="image" src="https://github.com/user-attachments/assets/e921d257-b88f-43fc-b138-10419f63dcea" />
+
