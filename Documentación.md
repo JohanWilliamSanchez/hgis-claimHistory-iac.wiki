@@ -4,6 +4,12 @@
 
 `hgis-[nombreProyecto]-[responsabilidad]-[tecnologia]`
 
+## AWS
+
+### Politicas
+
+`hgis-[Componente/Proyecto]-[Acción/Rol]-[Permiso]`
+
 # Proyectos utilizados
 ## Proyecto Front
 --- 
