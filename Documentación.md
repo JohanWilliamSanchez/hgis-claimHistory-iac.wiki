@@ -240,7 +240,8 @@ exports.handler = async (event) => {
 ### Configuracion creacion de usuario en aws
 
 Crear usuario con politica de permisos personalizada 
-<img width="1062" height="1047" alt="image" src="https://github.com/user-attachments/assets/74a02084-5102-46d6-85c1-ae803f68e791" />
+<img width="1037" height="1182" alt="image" src="https://github.com/user-attachments/assets/318fff1b-39ff-4176-b4ec-6cb24a32ee81" />
+
 
 ### Configuraicon despliegue manual
 
