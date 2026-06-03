@@ -253,3 +253,8 @@ aws configure --profile claimHistory
 aws sts get-caller-identity --profile claimHistory
 `
 
+#### Instalación de SAM cli
+
+[Documentacion oficial](https://docs.aws.amazon.com/es_es/serverless-application-model/latest/developerguide/install-sam-cli.html#install-sam-cli-instructions)
+
+
