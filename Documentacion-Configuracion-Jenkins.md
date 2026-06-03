@@ -31,3 +31,5 @@ Al iniico se solicita esta clave
 
 <img width="1053" height="918" alt="image" src="https://github.com/user-attachments/assets/e921d257-b88f-43fc-b138-10419f63dcea" />
 
+<img width="1029" height="843" alt="image" src="https://github.com/user-attachments/assets/da8f676e-e878-43cc-a72b-92dd3d102b0b" />
+
