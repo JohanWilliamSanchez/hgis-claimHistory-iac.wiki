@@ -36,4 +36,7 @@ Al iniico se solicita esta clave
 # Configuracion liberia compartida
 ## Crear repositorio 
 <img width="1869" height="1022" alt="image" src="https://github.com/user-attachments/assets/3a879c7c-30e9-4e76-a2a5-053af44f2639" />
+## Configurar repositorio libreria compartida
+<img width="1060" height="1754" alt="image" src="https://github.com/user-attachments/assets/99dbd34f-769a-406e-8f59-9f1aad4f5c5b" />
+
 
