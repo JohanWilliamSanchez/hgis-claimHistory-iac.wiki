@@ -287,7 +287,8 @@ Al responder que No (o dar Enter por defecto, que toma la N mayúscula) a la pre
 #### Desplioegue lambda apiClaim manual
 Crear index.zip con el index.js y ejecutar
 
-`# 3. Actualiza el código de la Lambda en AWS
+```
+# 3. Actualiza el código de la Lambda en AWS
 aws lambda update-function-code \
   --function-name ins-claims-function-manual \
   --zip-file fileb://index.zip \
@@ -295,7 +296,8 @@ aws lambda update-function-code \
   --region us-east-1
 
 # 4. (Opcional) Limpia el archivo local creado
-rm index.zip`
+rm index.zip
+```
 
 <img width="1036" height="419" alt="image" src="https://github.com/user-attachments/assets/185f04c5-215e-46ef-8031-612c0aaa45c1" />
 <img width="1270" height="844" alt="image" src="https://github.com/user-attachments/assets/ba41eb80-7e17-43a7-b35d-58fa11d8454c" />
@@ -305,7 +307,8 @@ rm index.zip`
 <img width="1554" height="1030" alt="image" src="https://github.com/user-attachments/assets/e4d0ffa4-7769-4a3f-9e39-9a228e35c911" />
 
 #### Despliegue react front manual
-```# 1. Muévete a la carpeta del frontend
+```
+# 1. Muévete a la carpeta del frontend
 cd "../hgis-claimHistory-front-react"
 
 # 2. Instala las dependencias del proyecto (si no lo has hecho)
@@ -317,7 +320,8 @@ pnpm run build
 # 4. Sincroniza la carpeta de salida (usualmente 'dist' o 'build') con tu bucket de S3 en AWS
 aws s3 sync dist/ s3://ins-frontend-bucket-manual/ \
   --delete \
-  --profile claimHistory```
+  --profile claimHistory
+```
 
 
 <img width="1031" height="607" alt="image" src="https://github.com/user-attachments/assets/4bdaa6a7-c136-4a31-b492-57aa695b18a9" />
