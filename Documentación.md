@@ -118,7 +118,4 @@ export default App;
 
 ```
 
-###  Comando
-
-### Infrastructura como codigo
 
