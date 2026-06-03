@@ -237,3 +237,18 @@ exports.handler = async (event) => {
 
 ## Proyecto IaC
 
+### Configuracion creacion de usuario en aws
+
+Crear usuario con politica de permisos personalizada 
+<img width="1062" height="1047" alt="image" src="https://github.com/user-attachments/assets/74a02084-5102-46d6-85c1-ae803f68e791" />
+
+### Configuraicon despliegue manual
+
+#### Creacion de perfil aws entorno local
+<img width="995" height="386" alt="image" src="https://github.com/user-attachments/assets/6d33b4ac-7236-4019-9652-2d5f02c8146b" />
+
+`
+aws configure --profile claimHistory 
+aws sts get-caller-identity --profile claimHistory
+`
+
