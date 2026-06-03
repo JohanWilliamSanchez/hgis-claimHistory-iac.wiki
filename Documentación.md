@@ -257,4 +257,20 @@ aws sts get-caller-identity --profile claimHistory
 
 [Documentacion oficial](https://docs.aws.amazon.com/es_es/serverless-application-model/latest/developerguide/install-sam-cli.html#install-sam-cli-instructions)
 
+<img width="505" height="399" alt="image" src="https://github.com/user-attachments/assets/c52b84b7-3537-43b1-a875-cbe1157a248c" />
+
+<img width="1467" height="980" alt="image" src="https://github.com/user-attachments/assets/0164d69b-8a75-4bbc-9c17-2cece6a6c908" />
+#### Construir sam
+
+`sam build`
+##### Error1
+<img width="1185" height="667" alt="image" src="https://github.com/user-attachments/assets/4b073e71-e635-4299-ac40-c5393193083b" />
+
+Quedo mal el nombre del template.yml y no estaba en la carpeta manual
+<img width="1139" height="671" alt="image" src="https://github.com/user-attachments/assets/f20612e5-5a44-41e1-9454-c87a92d5302e" />
+
+#### Desplegar infra manual
+
+`sam deploy --guided --profile claimHistory`
+
 
