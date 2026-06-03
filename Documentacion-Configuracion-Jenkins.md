@@ -15,3 +15,5 @@ Al iniico se solicita esta clave
 <img width="1631" height="1001" alt="image" src="https://github.com/user-attachments/assets/bda5590c-ac2f-4a6d-8d87-cf74f6636c52" />
 ## Nomenclatura 
 [empresa]-[nompreProyecto]
+
+<img width="1550" height="1044" alt="image" src="https://github.com/user-attachments/assets/4399c355-681e-4ec8-bbf2-613caede5374" />
