@@ -273,4 +273,15 @@ Quedo mal el nombre del template.yml y no estaba en la carpeta manual
 
 `sam deploy --guided --profile claimHistory`
 
+##### Error 2
+<img width="1124" height="637" alt="image" src="https://github.com/user-attachments/assets/d2732653-31ca-4eaa-965d-1fd8450e7b61" />
+
+El mensaje Error: Security Constraints Not Satisfied! ocurre porque la CLI de SAM nota que tus endpoints del API Gateway (/api/v1/claims y /api/v1/documents/report) están configurados abiertos al público (sin un mecanismo de autenticación explícito como un Authorizer de Cognito o una Key de API en el template).
+
+Al responder que No (o dar Enter por defecto, que toma la N mayúscula) a la pregunta ClaimsFunction has no authentication. Is this okay? [y/N]:, SAM bloquea el despliegue de inmediato por protección.
+
+<img width="1819" height="1029" alt="image" src="https://github.com/user-attachments/assets/14a30bfb-901b-42ac-8154-d0d8056dba2d" />
+
+<img width="1034" height="214" alt="image" src="https://github.com/user-attachments/assets/cc62b5e2-af80-415e-b1b1-680a47bf0ff8" />
+
 
