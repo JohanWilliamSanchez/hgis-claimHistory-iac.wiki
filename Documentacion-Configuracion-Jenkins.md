@@ -39,4 +39,11 @@ Al iniico se solicita esta clave
 ## Configurar repositorio libreria compartida
 <img width="1060" height="1754" alt="image" src="https://github.com/user-attachments/assets/99dbd34f-769a-406e-8f59-9f1aad4f5c5b" />
 
+# Configurar plugin para webhook
+
+instlar multibranch scan wbhook tigger
+
+<img width="1018" height="1860" alt="image" src="https://github.com/user-attachments/assets/cea2a900-4756-4402-a6c5-1065c1c01b7f" />
+
+
 
