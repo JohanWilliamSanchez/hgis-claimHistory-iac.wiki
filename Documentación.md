@@ -325,3 +325,45 @@ aws s3 sync dist/ s3://ins-frontend-bucket-manual/ \
 
 
 <img width="1031" height="607" alt="image" src="https://github.com/user-attachments/assets/4bdaa6a7-c136-4a31-b492-57aa695b18a9" />
+
+
+#### Vista final de front
+
+<img width="1904" height="1048" alt="image" src="https://github.com/user-attachments/assets/6dafd04c-53a5-4e5a-be29-e5b8fa91c1d9" />
+
+
+##### Error 3
+
+Se necesito ajustar el tema de cors
+
+El Lambda funciona perfectamente — **200 OK** desde Postman. El problema es 100% CORS: el API Gateway rechaza el preflight `OPTIONS` que hace el browser antes de la request real.
+
+Agrega el bloque `Api` en `Globals` del `template.yaml`:
+
+```yaml
+Globals:
+  Function:
+    Timeout: 15
+    MemorySize: 256
+    Architectures:
+      - arm64
+    Environment:
+      Variables:
+        ENVIRONMENT: !Ref Environment
+        DYNAMODB_TABLE: !Ref ClaimsTable
+        SECRETS_ARN: "arn:aws:secretsmanager:region:account:secret:mock-sfc-credentials"
+  Api:
+    Cors:
+      AllowMethods: "'GET,POST,PATCH,OPTIONS'"
+      AllowHeaders: "'Content-Type'"
+      AllowOrigin: "'*'"
+```
+
+Luego redespliega:
+
+```bash
+# En la carpeta del IaC (donde está el template.yaml)
+sam build --profile claimHistory && sam deploy --profile claimHistory
+```
+
+SAM se encarga de crear automáticamente los métodos `OPTIONS` en cada endpoint del API Gateway con los headers correctos. Una vez termine el deploy (~2 min), el browser ya no bloqueará la request y verás la respuesta del Lambda en el frontend.
